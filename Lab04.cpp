@@ -6,6 +6,7 @@
 
 #include <iostream>
 #include <iomanip>
+#include <cctype>
 
 using namespace std;
 
@@ -18,8 +19,13 @@ int main() {
   int rowCount, columnCount, diagonalCount, diagonalIndex, maxSum;
 
   cout << "Rows and columns (1-20): ";
-  cin >> rowCount >> columnCount;
-  if (!cin || rowCount < 1 || rowCount > maxSize
+  cin >> rowCount;
+  if (!cin || (!cin.eof() && !isspace(cin.peek()))) {
+    cout << "INVALID\n";
+    return 1;
+  }
+  cin >> columnCount;
+  if (!cin || (!cin.eof() && !isspace(cin.peek())) || rowCount < 1 || rowCount > maxSize
     || columnCount < 1 || columnCount > maxSize) {
     cout << "INVALID\n";
     return 1;
@@ -29,7 +35,8 @@ int main() {
   for (int rowIndex = 0; rowIndex < rowCount; ++rowIndex) {
     for (int columnIndex = 0; columnIndex < columnCount; ++columnIndex) {
       cin >> matrix[rowIndex][columnIndex];
-      if (!cin || matrix[rowIndex][columnIndex] < -maxValue
+      if (!cin || (!cin.eof() && !isspace(cin.peek()))
+        || matrix[rowIndex][columnIndex] < -maxValue
         || matrix[rowIndex][columnIndex] > maxValue) {
         cout << "INVALID\n";
         return 1;
